@@ -1,0 +1,20 @@
+meta {
+  name: Historial de la reserva de hoy
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/audit/eventos/historial/Reserva/{{reservaHoyId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.cambios.length: gte 4
+}

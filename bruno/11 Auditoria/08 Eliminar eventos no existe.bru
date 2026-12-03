@@ -1,0 +1,19 @@
+meta {
+  name: Eliminar eventos no existe
+  type: http
+  seq: 8
+}
+
+delete {
+  url: {{baseUrl}}/api/audit/eventos/1
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+assert {
+  res.status: eq 404
+}
