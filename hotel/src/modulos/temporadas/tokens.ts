@@ -1,0 +1,1 @@
+export const TEMPORADAS_SERVICE = Symbol('TEMPORADAS_SERVICE');
