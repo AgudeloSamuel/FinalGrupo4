@@ -1,0 +1,19 @@
+meta {
+  name: HUESPED consulta la factura de su reserva
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/api/hotel/facturas/reserva/{{reservaHoyId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenHuesped}}
+}
+
+assert {
+  res.status: eq 200
+}

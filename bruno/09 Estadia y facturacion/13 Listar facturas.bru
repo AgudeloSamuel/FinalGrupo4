@@ -1,0 +1,19 @@
+meta {
+  name: Listar facturas
+  type: http
+  seq: 13
+}
+
+get {
+  url: {{baseUrl}}/api/hotel/facturas
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+assert {
+  res.status: eq 200
+}

@@ -1,0 +1,28 @@
+meta {
+  name: Registrar consumo de minibar
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/reservas/{{reservaHoyId}}/consumos
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+body:json {
+  {
+    "tipo": "MINIBAR",
+    "descripcion": "Bebidas",
+    "cantidad": 2,
+    "valorUnitario": 7500
+  }
+}
+
+assert {
+  res.status: eq 201
+}

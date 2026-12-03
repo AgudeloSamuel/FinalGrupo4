@@ -1,0 +1,19 @@
+meta {
+  name: Check-out repetido falla
+  type: http
+  seq: 14
+}
+
+patch {
+  url: {{baseUrl}}/api/hotel/reservas/{{reservaHoyId}}/check-out
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+assert {
+  res.status: eq 409
+}
