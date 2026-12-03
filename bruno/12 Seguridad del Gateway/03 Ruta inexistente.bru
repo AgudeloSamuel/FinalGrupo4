@@ -1,0 +1,19 @@
+meta {
+  name: Ruta inexistente
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/inexistente
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+assert {
+  res.status: eq 404
+}

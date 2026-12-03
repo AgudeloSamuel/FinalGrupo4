@@ -1,0 +1,19 @@
+meta {
+  name: Ruta de auditoria con token alterado falla
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/audit/eventos
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxIiwidXN1YXJpb0lkIjoxLCJyb2wiOiJBRE1JTiJ9.firma-falsa
+}
+
+assert {
+  res.status: eq 401
+}
