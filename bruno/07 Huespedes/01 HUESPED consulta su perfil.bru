@@ -1,0 +1,23 @@
+meta {
+  name: HUESPED consulta su perfil
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/hotel/huespedes/mi-perfil
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenHuesped}}
+}
+
+assert {
+  res.status: eq 200
+}
+
+script:post-response {
+  bru.setVar("huespedPropioId", res.body.id);
+}

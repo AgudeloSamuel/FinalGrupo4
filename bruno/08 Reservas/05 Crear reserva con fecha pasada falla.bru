@@ -1,0 +1,29 @@
+meta {
+  name: Crear reserva con fecha pasada falla
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/reservas
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+body:json {
+  {
+    "huespedId": 1,
+    "habitacionId": 1,
+    "fechaEntrada": "2025-02-01",
+    "fechaSalida": "2025-02-02",
+    "numeroHuespedes": 1
+  }
+}
+
+assert {
+  res.status: eq 400
+}

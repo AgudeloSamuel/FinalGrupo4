@@ -1,0 +1,19 @@
+meta {
+  name: HUESPED consulta reserva ajena falla
+  type: http
+  seq: 10
+}
+
+get {
+  url: {{baseUrl}}/api/hotel/reservas/1
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenHuesped}}
+}
+
+assert {
+  res.status: eq 403
+}

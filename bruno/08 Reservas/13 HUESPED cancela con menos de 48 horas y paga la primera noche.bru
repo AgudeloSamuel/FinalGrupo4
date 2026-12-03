@@ -1,0 +1,21 @@
+meta {
+  name: HUESPED cancela con menos de 48 horas y paga la primera noche
+  type: http
+  seq: 13
+}
+
+patch {
+  url: {{baseUrl}}/api/hotel/reservas/{{reservaMananaId}}/cancelar
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenHuesped}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.estado: eq CANCELADA
+  res.body.valorPenalidad: eq 150000
+}

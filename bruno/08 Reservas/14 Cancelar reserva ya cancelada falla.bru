@@ -1,0 +1,19 @@
+meta {
+  name: Cancelar reserva ya cancelada falla
+  type: http
+  seq: 14
+}
+
+patch {
+  url: {{baseUrl}}/api/hotel/reservas/{{reservaMananaId}}/cancelar
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+assert {
+  res.status: eq 409
+}

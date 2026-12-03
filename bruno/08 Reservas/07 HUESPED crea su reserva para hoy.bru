@@ -1,0 +1,33 @@
+meta {
+  name: HUESPED crea su reserva para hoy
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/reservas
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenHuesped}}
+}
+
+body:json {
+  {
+    "huespedId": {{huespedPropioId}},
+    "habitacionId": 4,
+    "fechaEntrada": "{{fechaHoy}}",
+    "fechaSalida": "{{fechaPasadoManana}}",
+    "numeroHuespedes": 3
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  bru.setVar("reservaHoyId", res.body.id);
+}

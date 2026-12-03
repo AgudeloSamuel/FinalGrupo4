@@ -1,0 +1,29 @@
+meta {
+  name: Crear reserva con fechas cruzadas falla
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/reservas
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+body:json {
+  {
+    "huespedId": 1,
+    "habitacionId": 2,
+    "fechaEntrada": "2027-01-16",
+    "fechaSalida": "2027-01-18",
+    "numeroHuespedes": 1
+  }
+}
+
+assert {
+  res.status: eq 409
+}
