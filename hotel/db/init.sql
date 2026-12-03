@@ -79,6 +79,32 @@ CREATE TABLE IF NOT EXISTS noches_reserva (
     CONSTRAINT fk_noches_reserva FOREIGN KEY (reserva_id) REFERENCES reservas(id)
 );
 
+CREATE TABLE IF NOT EXISTS consumos (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    reserva_id INT NOT NULL,
+    tipo VARCHAR(20) NOT NULL,
+    descripcion VARCHAR(150) NOT NULL,
+    cantidad INT NOT NULL,
+    valor_unitario DECIMAL(12,2) NOT NULL,
+    valor_total DECIMAL(12,2) NOT NULL,
+    fecha DATETIME NOT NULL,
+    CONSTRAINT fk_consumos_reserva FOREIGN KEY (reserva_id) REFERENCES reservas(id)
+);
+
+CREATE TABLE IF NOT EXISTS facturas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    reserva_id INT NOT NULL UNIQUE,
+    sede_id INT NOT NULL,
+    valor_habitacion DECIMAL(12,2) NOT NULL,
+    valor_consumos DECIMAL(12,2) NOT NULL,
+    subtotal DECIMAL(12,2) NOT NULL,
+    iva DECIMAL(12,2) NOT NULL,
+    total DECIMAL(12,2) NOT NULL,
+    fecha_emision DATETIME NOT NULL,
+    CONSTRAINT fk_facturas_reserva FOREIGN KEY (reserva_id) REFERENCES reservas(id),
+    CONSTRAINT fk_facturas_sede FOREIGN KEY (sede_id) REFERENCES sedes(id)
+);
+
 INSERT IGNORE INTO sedes (id, nombre, ciudad, direccion, activa) VALUES
     (1, 'StayHub Centro', 'Manizales', 'Calle 23 # 21-45', TRUE),
     (2, 'StayHub Playa', 'Cartagena', 'Carrera 1 # 5-80 Bocagrande', TRUE);
@@ -128,3 +154,13 @@ INSERT IGNORE INTO noches_reserva (id, reserva_id, fecha, precio_base, multiplic
     (10, 4, '2026-12-01', 220000.00, 1.00, 220000.00),
     (11, 4, '2026-12-02', 220000.00, 1.00, 220000.00),
     (12, 5, '2026-11-15', 150000.00, 1.00, 150000.00);
+
+INSERT IGNORE INTO consumos (id, reserva_id, tipo, descripcion, cantidad, valor_unitario, valor_total, fecha) VALUES
+    (1, 1, 'RESTAURANTE', 'Cena para dos', 1, 85000.00, 85000.00, '2026-11-11 20:00:00'),
+    (2, 1, 'LAVANDERIA', 'Lavado de ropa', 2, 15000.00, 30000.00, '2026-11-12 09:00:00'),
+    (3, 3, 'MINIBAR', 'Bebidas y snacks', 3, 15000.00, 45000.00, '2026-11-26 22:00:00'),
+    (4, 4, 'RESTAURANTE', 'Desayuno a la habitación', 2, 28000.00, 56000.00, '2026-12-01 08:00:00');
+
+INSERT IGNORE INTO facturas (id, reserva_id, sede_id, valor_habitacion, valor_consumos, subtotal, iva, total, fecha_emision) VALUES
+    (1, 1, 1, 660000.00, 115000.00, 775000.00, 147250.00, 922250.00, '2026-11-13 11:00:00'),
+    (2, 3, 2, 1350000.00, 45000.00, 1395000.00, 265050.00, 1660050.00, '2026-11-28 10:30:00');
