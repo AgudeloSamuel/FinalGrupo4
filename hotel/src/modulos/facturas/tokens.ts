@@ -1,0 +1,1 @@
+export const FACTURAS_SERVICE = Symbol('FACTURAS_SERVICE');
