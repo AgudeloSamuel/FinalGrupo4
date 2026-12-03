@@ -38,6 +38,47 @@ CREATE TABLE IF NOT EXISTS temporadas (
     CONSTRAINT fk_temporadas_sede FOREIGN KEY (sede_id) REFERENCES sedes(id)
 );
 
+CREATE TABLE IF NOT EXISTS huespedes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    usuario_id INT NULL UNIQUE,
+    documento VARCHAR(20) NOT NULL UNIQUE,
+    nombre VARCHAR(100) NOT NULL,
+    correo VARCHAR(150) NOT NULL,
+    telefono VARCHAR(20) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS reservas (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    huesped_id INT NOT NULL,
+    habitacion_id INT NOT NULL,
+    sede_id INT NOT NULL,
+    fecha_entrada DATE NOT NULL,
+    fecha_salida DATE NOT NULL,
+    numero_huespedes INT NOT NULL,
+    estado VARCHAR(20) NOT NULL,
+    valor_total DECIMAL(12,2) NOT NULL,
+    valor_penalidad DECIMAL(12,2) NOT NULL DEFAULT 0,
+    fecha_creacion DATETIME DEFAULT CURRENT_TIMESTAMP,
+    fecha_cancelacion DATETIME NULL,
+    fecha_check_in DATETIME NULL,
+    fecha_check_out DATETIME NULL,
+    INDEX idx_reservas_habitacion_fechas (habitacion_id, fecha_entrada, fecha_salida),
+    CONSTRAINT fk_reservas_huesped FOREIGN KEY (huesped_id) REFERENCES huespedes(id),
+    CONSTRAINT fk_reservas_habitacion FOREIGN KEY (habitacion_id) REFERENCES habitaciones(id),
+    CONSTRAINT fk_reservas_sede FOREIGN KEY (sede_id) REFERENCES sedes(id)
+);
+
+CREATE TABLE IF NOT EXISTS noches_reserva (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    reserva_id INT NOT NULL,
+    fecha DATE NOT NULL,
+    precio_base DECIMAL(12,2) NOT NULL,
+    multiplicador DECIMAL(5,2) NOT NULL,
+    valor DECIMAL(12,2) NOT NULL,
+    CONSTRAINT uq_noches_reserva_fecha UNIQUE (reserva_id, fecha),
+    CONSTRAINT fk_noches_reserva FOREIGN KEY (reserva_id) REFERENCES reservas(id)
+);
+
 INSERT IGNORE INTO sedes (id, nombre, ciudad, direccion, activa) VALUES
     (1, 'StayHub Centro', 'Manizales', 'Calle 23 # 21-45', TRUE),
     (2, 'StayHub Playa', 'Cartagena', 'Carrera 1 # 5-80 Bocagrande', TRUE);
@@ -62,3 +103,28 @@ INSERT IGNORE INTO temporadas (id, sede_id, nombre, fecha_inicio, fecha_fin, mul
     (2, 1, 'Vacaciones de mitad de año', '2027-06-15', '2027-07-15', 1.20),
     (3, 2, 'Temporada alta de fin de año', '2026-12-10', '2027-01-20', 1.80),
     (4, 2, 'Vacaciones de mitad de año', '2027-06-15', '2027-07-15', 1.30);
+
+INSERT IGNORE INTO huespedes (id, usuario_id, documento, nombre, correo, telefono) VALUES
+    (1, 3, '1053800111', 'Laura Gómez', 'huesped@stayhub.com', '3001112233'),
+    (2, NULL, '1053800222', 'Carlos Pérez', 'carlos.perez@correo.com', '3104445566');
+
+INSERT IGNORE INTO reservas (id, huesped_id, habitacion_id, sede_id, fecha_entrada, fecha_salida, numero_huespedes, estado, valor_total, valor_penalidad, fecha_creacion, fecha_cancelacion, fecha_check_in, fecha_check_out) VALUES
+    (1, 2, 2, 1, '2026-11-10', '2026-11-13', 2, 'FINALIZADA', 660000.00, 0.00, '2026-11-01 10:00:00', NULL, '2026-11-10 15:20:00', '2026-11-13 11:00:00'),
+    (2, 1, 6, 2, '2026-11-20', '2026-11-22', 2, 'CANCELADA', 440000.00, 220000.00, '2026-11-05 09:00:00', '2026-11-19 10:00:00', NULL, NULL),
+    (3, 2, 7, 2, '2026-11-25', '2026-11-28', 3, 'FINALIZADA', 1350000.00, 0.00, '2026-11-10 08:30:00', NULL, '2026-11-25 15:05:00', '2026-11-28 10:30:00'),
+    (4, 1, 3, 1, '2026-11-30', '2026-12-03', 2, 'EN_CURSO', 660000.00, 0.00, '2026-11-20 12:00:00', NULL, '2026-11-30 15:30:00', NULL),
+    (5, 2, 1, 1, '2026-11-15', '2026-11-16', 1, 'CANCELADA', 150000.00, 0.00, '2026-11-01 11:00:00', '2026-11-05 16:00:00', NULL, NULL);
+
+INSERT IGNORE INTO noches_reserva (id, reserva_id, fecha, precio_base, multiplicador, valor) VALUES
+    (1, 1, '2026-11-10', 220000.00, 1.00, 220000.00),
+    (2, 1, '2026-11-11', 220000.00, 1.00, 220000.00),
+    (3, 1, '2026-11-12', 220000.00, 1.00, 220000.00),
+    (4, 2, '2026-11-20', 220000.00, 1.00, 220000.00),
+    (5, 2, '2026-11-21', 220000.00, 1.00, 220000.00),
+    (6, 3, '2026-11-25', 450000.00, 1.00, 450000.00),
+    (7, 3, '2026-11-26', 450000.00, 1.00, 450000.00),
+    (8, 3, '2026-11-27', 450000.00, 1.00, 450000.00),
+    (9, 4, '2026-11-30', 220000.00, 1.00, 220000.00),
+    (10, 4, '2026-12-01', 220000.00, 1.00, 220000.00),
+    (11, 4, '2026-12-02', 220000.00, 1.00, 220000.00),
+    (12, 5, '2026-11-15', 150000.00, 1.00, 150000.00);
