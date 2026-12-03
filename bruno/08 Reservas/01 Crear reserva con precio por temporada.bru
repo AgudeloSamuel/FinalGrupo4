@@ -1,0 +1,35 @@
+meta {
+  name: Crear reserva con precio por temporada
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/reservas
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+body:json {
+  {
+    "huespedId": 2,
+    "habitacionId": 2,
+    "fechaEntrada": "2027-01-14",
+    "fechaSalida": "2027-01-17",
+    "numeroHuespedes": 2
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.valorTotal: eq 880000
+  res.body.estado: eq PENDIENTE
+}
+
+script:post-response {
+  bru.setVar("reservaTemporadaId", res.body.id);
+}

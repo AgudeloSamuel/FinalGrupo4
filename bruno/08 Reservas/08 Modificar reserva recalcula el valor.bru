@@ -1,0 +1,29 @@
+meta {
+  name: Modificar reserva recalcula el valor
+  type: http
+  seq: 8
+}
+
+put {
+  url: {{baseUrl}}/api/hotel/reservas/{{reservaTemporadaId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+body:json {
+  {
+    "habitacionId": 2,
+    "fechaEntrada": "2027-01-14",
+    "fechaSalida": "2027-01-16",
+    "numeroHuespedes": 2
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.valorTotal: eq 660000
+}

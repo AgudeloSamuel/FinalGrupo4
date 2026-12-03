@@ -1,0 +1,36 @@
+meta {
+  name: Usuario nuevo registra su perfil de huesped
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/huespedes
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenNuevo}}
+}
+
+body:json {
+  {
+    "documento": "{{documentoNuevo}}",
+    "nombre": "Cliente de prueba",
+    "correo": "{{correoNuevo}}",
+    "telefono": "3200001122"
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:pre-request {
+  bru.setVar('documentoNuevo', String(Date.now()).slice(-10));
+}
+
+script:post-response {
+  bru.setVar("huespedNuevoId", res.body.id);
+}

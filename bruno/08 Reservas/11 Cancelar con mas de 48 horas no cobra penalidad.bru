@@ -1,0 +1,21 @@
+meta {
+  name: Cancelar con mas de 48 horas no cobra penalidad
+  type: http
+  seq: 11
+}
+
+patch {
+  url: {{baseUrl}}/api/hotel/reservas/{{reservaTemporadaId}}/cancelar
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.estado: eq CANCELADA
+  res.body.valorPenalidad: eq 0
+}

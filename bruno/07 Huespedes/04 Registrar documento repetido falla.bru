@@ -1,0 +1,28 @@
+meta {
+  name: Registrar documento repetido falla
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/huespedes
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+body:json {
+  {
+    "documento": "{{documentoNuevo}}",
+    "nombre": "Otra persona",
+    "correo": "otra@correo.com",
+    "telefono": "3000000000"
+  }
+}
+
+assert {
+  res.status: eq 409
+}

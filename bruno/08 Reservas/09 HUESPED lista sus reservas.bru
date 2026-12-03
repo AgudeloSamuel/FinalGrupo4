@@ -1,0 +1,19 @@
+meta {
+  name: HUESPED lista sus reservas
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/api/hotel/reservas
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenHuesped}}
+}
+
+assert {
+  res.status: eq 200
+}

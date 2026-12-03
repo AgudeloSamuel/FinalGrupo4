@@ -1,0 +1,19 @@
+meta {
+  name: Listar huespedes
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/hotel/huespedes
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+assert {
+  res.status: eq 200
+}
