@@ -1,0 +1,1 @@
+export const HUESPEDES_SERVICE = Symbol('HUESPEDES_SERVICE');
