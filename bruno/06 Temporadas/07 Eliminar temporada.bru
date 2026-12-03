@@ -1,0 +1,19 @@
+meta {
+  name: Eliminar temporada
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{baseUrl}}/api/hotel/temporadas/{{temporadaNuevaId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+assert {
+  res.status: eq 204
+}

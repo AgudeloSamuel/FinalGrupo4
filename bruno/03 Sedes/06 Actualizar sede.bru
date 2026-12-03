@@ -1,0 +1,28 @@
+meta {
+  name: Actualizar sede
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{baseUrl}}/api/hotel/sedes/{{sedeNuevaId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "nombre": "StayHub Montaña Plus",
+    "ciudad": "Medellín",
+    "direccion": "Carrera 43A # 10-20"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.nombre: eq StayHub Montaña Plus
+}

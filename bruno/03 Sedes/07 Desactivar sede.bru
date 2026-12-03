@@ -1,0 +1,20 @@
+meta {
+  name: Desactivar sede
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/api/hotel/sedes/{{sedeNuevaId}}/desactivar
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.activa: eq false
+}
