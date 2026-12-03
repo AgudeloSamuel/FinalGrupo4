@@ -1,0 +1,19 @@
+meta {
+  name: Reporte con rango invertido falla
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/hotel/reportes/ocupacion?desde=2026-12-31&hasta=2026-11-01
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+assert {
+  res.status: eq 400
+}

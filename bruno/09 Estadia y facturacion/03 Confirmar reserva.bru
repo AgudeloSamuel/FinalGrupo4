@@ -1,0 +1,20 @@
+meta {
+  name: Confirmar reserva
+  type: http
+  seq: 3
+}
+
+patch {
+  url: {{baseUrl}}/api/hotel/reservas/{{reservaHoyId}}/confirmar
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.estado: eq CONFIRMADA
+}

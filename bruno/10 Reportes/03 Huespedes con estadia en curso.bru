@@ -1,0 +1,19 @@
+meta {
+  name: Huespedes con estadia en curso
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/hotel/reportes/huespedes-en-curso
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+assert {
+  res.status: eq 200
+}

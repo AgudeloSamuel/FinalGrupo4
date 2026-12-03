@@ -1,0 +1,24 @@
+meta {
+  name: Check-in el dia de entrada
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/api/hotel/reservas/{{reservaHoyId}}/check-in
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.estado: eq EN_CURSO
+}
+
+script:post-response {
+  bru.setVar("valorHabitacionHoy", res.body.valorTotal);
+}

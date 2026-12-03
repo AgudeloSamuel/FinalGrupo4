@@ -1,0 +1,29 @@
+meta {
+  name: Registrar consumo de restaurante
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/reservas/{{reservaHoyId}}/consumos
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+body:json {
+  {
+    "tipo": "RESTAURANTE",
+    "descripcion": "Cena para tres",
+    "cantidad": 3,
+    "valorUnitario": 45000
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.valorTotal: eq 135000
+}

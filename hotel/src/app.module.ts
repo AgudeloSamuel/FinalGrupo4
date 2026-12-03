@@ -8,6 +8,9 @@ import { HabitacionesModule } from './modulos/habitaciones/habitaciones.module.j
 import { TemporadasModule } from './modulos/temporadas/temporadas.module.js';
 import { HuespedesModule } from './modulos/huespedes/huespedes.module.js';
 import { ReservasModule } from './modulos/reservas/reservas.module.js';
+import { EstadiasModule } from './modulos/estadias/estadias.module.js';
+import { FacturasModule } from './modulos/facturas/facturas.module.js';
+import { ReportesModule } from './modulos/reportes/reportes.module.js';
 
 @Module({
     imports: [
@@ -20,6 +23,9 @@ import { ReservasModule } from './modulos/reservas/reservas.module.js';
         TemporadasModule,
         HuespedesModule,
         ReservasModule,
+        EstadiasModule,
+        FacturasModule,
+        ReportesModule,
     ],
     controllers: [],
     providers: [],

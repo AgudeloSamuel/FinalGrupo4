@@ -1,0 +1,1 @@
+export const REPORTES_SERVICE = Symbol('REPORTES_SERVICE');

@@ -1,0 +1,25 @@
+meta {
+  name: Check-out genera la factura
+  type: http
+  seq: 10
+}
+
+patch {
+  url: {{baseUrl}}/api/hotel/reservas/{{reservaHoyId}}/check-out
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.valorConsumos: eq 150000
+  res.body.porcentajeIva: eq 19
+}
+
+script:post-response {
+  bru.setVar("facturaHoyId", res.body.id);
+}

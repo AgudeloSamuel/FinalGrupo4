@@ -1,0 +1,19 @@
+meta {
+  name: Tasa de cancelacion por sede
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/hotel/reportes/tasa-cancelacion?desde=2026-11-01&hasta={{fechaLejana}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+assert {
+  res.status: eq 200
+}

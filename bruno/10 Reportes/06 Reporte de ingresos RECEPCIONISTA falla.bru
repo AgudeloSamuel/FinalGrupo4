@@ -1,0 +1,19 @@
+meta {
+  name: Reporte de ingresos RECEPCIONISTA falla
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/hotel/reportes/ingresos?desde=2026-11-01&hasta={{fechaHoy}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+assert {
+  res.status: eq 403
+}
