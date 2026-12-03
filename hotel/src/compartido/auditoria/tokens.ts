@@ -1,0 +1,1 @@
+export const CLIENTE_AUDITORIA = Symbol('CLIENTE_AUDITORIA');
