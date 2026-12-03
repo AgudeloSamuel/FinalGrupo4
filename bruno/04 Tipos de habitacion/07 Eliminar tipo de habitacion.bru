@@ -1,0 +1,19 @@
+meta {
+  name: Eliminar tipo de habitacion
+  type: http
+  seq: 7
+}
+
+delete {
+  url: {{baseUrl}}/api/hotel/tipos-habitacion/{{tipoNuevoId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+assert {
+  res.status: eq 204
+}

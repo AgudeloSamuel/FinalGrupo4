@@ -1,0 +1,25 @@
+meta {
+  name: HUESPED cambia estado falla
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/api/hotel/habitaciones/{{habitacionNuevaId}}/estado
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenHuesped}}
+}
+
+body:json {
+  {
+    "estado": "DISPONIBLE"
+  }
+}
+
+assert {
+  res.status: eq 403
+}

@@ -1,0 +1,26 @@
+meta {
+  name: Pasar habitacion a mantenimiento
+  type: http
+  seq: 6
+}
+
+patch {
+  url: {{baseUrl}}/api/hotel/habitaciones/{{habitacionNuevaId}}/estado
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+body:json {
+  {
+    "estado": "MANTENIMIENTO"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.estado: eq MANTENIMIENTO
+}

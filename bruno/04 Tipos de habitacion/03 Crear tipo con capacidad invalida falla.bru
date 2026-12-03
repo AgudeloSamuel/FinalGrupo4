@@ -1,0 +1,27 @@
+meta {
+  name: Crear tipo con capacidad invalida falla
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/tipos-habitacion
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "nombre": "Invalido",
+    "capacidad": 0,
+    "precioBase": -10
+  }
+}
+
+assert {
+  res.status: eq 400
+}

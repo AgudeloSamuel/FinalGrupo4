@@ -1,0 +1,25 @@
+meta {
+  name: Volver habitacion a disponible
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{baseUrl}}/api/hotel/habitaciones/{{habitacionNuevaId}}/estado
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "estado": "DISPONIBLE"
+  }
+}
+
+assert {
+  res.status: eq 200
+}
