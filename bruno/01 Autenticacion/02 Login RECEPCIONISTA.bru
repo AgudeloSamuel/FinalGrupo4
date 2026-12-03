@@ -1,0 +1,27 @@
+meta {
+  name: Login RECEPCIONISTA
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "correo": "{{correoRecepcion}}",
+    "contrasena": "{{contrasenaRecepcion}}"
+  }
+}
+
+assert {
+  res.status: eq 200
+  res.body.rol: eq RECEPCIONISTA
+}
+
+script:post-response {
+  bru.setVar("tokenRecepcion", res.body.tokenAcceso);
+}

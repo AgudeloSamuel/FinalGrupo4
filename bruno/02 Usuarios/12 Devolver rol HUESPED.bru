@@ -1,0 +1,25 @@
+meta {
+  name: Devolver rol HUESPED
+  type: http
+  seq: 12
+}
+
+patch {
+  url: {{baseUrl}}/api/auth/usuarios/{{usuarioNuevoId}}/rol
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "rol": "HUESPED"
+  }
+}
+
+assert {
+  res.status: eq 200
+}

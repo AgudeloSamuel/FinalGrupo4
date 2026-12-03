@@ -1,0 +1,20 @@
+meta {
+  name: Consultar perfil
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/api/auth/perfil
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenNuevo}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.rol: eq HUESPED
+}

@@ -1,0 +1,19 @@
+meta {
+  name: Consultar usuario nuevo
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/auth/usuarios/{{usuarioNuevoId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+assert {
+  res.status: eq 200
+}
