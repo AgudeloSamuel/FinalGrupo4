@@ -1,0 +1,29 @@
+meta {
+  name: Crear temporada con fechas invertidas falla
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/temporadas
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "sedeId": 1,
+    "nombre": "Semana santa",
+    "fechaInicio": "2027-03-28",
+    "fechaFin": "2027-03-21",
+    "multiplicador": 1.25
+  }
+}
+
+assert {
+  res.status: eq 400
+}

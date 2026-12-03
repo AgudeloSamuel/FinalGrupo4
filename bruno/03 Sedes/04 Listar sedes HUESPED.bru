@@ -1,0 +1,19 @@
+meta {
+  name: Listar sedes HUESPED
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/hotel/sedes
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenHuesped}}
+}
+
+assert {
+  res.status: eq 200
+}

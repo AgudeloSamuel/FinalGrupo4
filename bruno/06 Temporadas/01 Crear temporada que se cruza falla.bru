@@ -1,0 +1,29 @@
+meta {
+  name: Crear temporada que se cruza falla
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/temporadas
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "sedeId": 1,
+    "nombre": "Feria de Manizales",
+    "fechaInicio": "2027-01-02",
+    "fechaFin": "2027-01-08",
+    "multiplicador": 1.2
+  }
+}
+
+assert {
+  res.status: eq 409
+}

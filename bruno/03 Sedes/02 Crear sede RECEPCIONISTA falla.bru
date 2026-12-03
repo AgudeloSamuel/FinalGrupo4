@@ -1,0 +1,27 @@
+meta {
+  name: Crear sede RECEPCIONISTA falla
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/sedes
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+body:json {
+  {
+    "nombre": "Sede no permitida",
+    "ciudad": "Pereira",
+    "direccion": "Calle 1"
+  }
+}
+
+assert {
+  res.status: eq 403
+}

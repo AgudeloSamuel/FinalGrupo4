@@ -1,0 +1,26 @@
+meta {
+  name: Crear sede con datos invalidos falla
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/sedes
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "nombre": "",
+    "ciudad": "Pereira"
+  }
+}
+
+assert {
+  res.status: eq 400
+}

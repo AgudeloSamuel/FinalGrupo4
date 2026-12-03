@@ -1,0 +1,19 @@
+meta {
+  name: Listar temporadas de la sede 1
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/hotel/temporadas?sedeId=1
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+assert {
+  res.status: eq 200
+}
