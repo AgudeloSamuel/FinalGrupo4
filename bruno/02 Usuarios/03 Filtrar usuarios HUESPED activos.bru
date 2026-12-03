@@ -1,0 +1,19 @@
+meta {
+  name: Filtrar usuarios HUESPED activos
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/auth/usuarios?rol=HUESPED&activo=true
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+assert {
+  res.status: eq 200
+}

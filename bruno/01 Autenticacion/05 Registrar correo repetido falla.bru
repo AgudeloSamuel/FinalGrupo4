@@ -1,0 +1,23 @@
+meta {
+  name: Registrar correo repetido falla
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/api/auth/registro
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nombre": "Cliente repetido",
+    "correo": "{{correoNuevo}}",
+    "contrasena": "Cliente123*"
+  }
+}
+
+assert {
+  res.status: eq 409
+}

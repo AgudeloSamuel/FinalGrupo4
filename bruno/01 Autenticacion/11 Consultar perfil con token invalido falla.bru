@@ -1,0 +1,19 @@
+meta {
+  name: Consultar perfil con token invalido falla
+  type: http
+  seq: 11
+}
+
+get {
+  url: {{baseUrl}}/api/auth/perfil
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: token.que.no-es-valido
+}
+
+assert {
+  res.status: eq 401
+}

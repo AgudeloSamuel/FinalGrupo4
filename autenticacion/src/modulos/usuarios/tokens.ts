@@ -1,0 +1,1 @@
+export const USUARIOS_SERVICE = Symbol('USUARIOS_SERVICE');
