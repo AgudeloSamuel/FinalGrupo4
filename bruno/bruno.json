@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "StayHub",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

@@ -1,0 +1,15 @@
+meta {
+  name: Ruta del hotel sin token falla
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/hotel/sedes
+  body: none
+  auth: none
+}
+
+assert {
+  res.status: eq 401
+}

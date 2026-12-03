@@ -1,0 +1,15 @@
+script:pre-request {
+  const desfaseColombia = 5 * 60 * 60 * 1000;
+  const hoy = new Date(Date.now() - desfaseColombia).toISOString().slice(0, 10);
+  const sumarDias = (fecha, dias) => {
+    const resultado = new Date(fecha + 'T00:00:00Z');
+    resultado.setUTCDate(resultado.getUTCDate() + dias);
+    return resultado.toISOString().slice(0, 10);
+  };
+  bru.setVar('fechaHoy', hoy);
+  bru.setVar('fechaManana', sumarDias(hoy, 1));
+  bru.setVar('fechaPasadoManana', sumarDias(hoy, 2));
+  bru.setVar('fechaLejana', sumarDias(hoy, 40));
+  bru.setVar('fechaLejanaSalida', sumarDias(hoy, 42));
+  bru.setVar('fechaInicioMes', hoy.slice(0, 8) + '01');
+}
