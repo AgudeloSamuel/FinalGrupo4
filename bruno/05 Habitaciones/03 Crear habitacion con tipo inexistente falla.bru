@@ -1,0 +1,27 @@
+meta {
+  name: Crear habitacion con tipo inexistente falla
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/habitaciones
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "sedeId": 1,
+    "tipoHabitacionId": 999,
+    "numero": "999"
+  }
+}
+
+assert {
+  res.status: eq 404
+}

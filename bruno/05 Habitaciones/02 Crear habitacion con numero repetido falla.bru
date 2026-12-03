@@ -1,0 +1,27 @@
+meta {
+  name: Crear habitacion con numero repetido falla
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/habitaciones
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "sedeId": 1,
+    "tipoHabitacionId": 1,
+    "numero": "101"
+  }
+}
+
+assert {
+  res.status: eq 409
+}

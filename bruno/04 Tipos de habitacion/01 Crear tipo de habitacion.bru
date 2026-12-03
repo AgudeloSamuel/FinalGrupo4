@@ -1,0 +1,35 @@
+meta {
+  name: Crear tipo de habitacion
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/tipos-habitacion
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "nombre": "{{nombreTipoNuevo}}",
+    "capacidad": 5,
+    "precioBase": 520000
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:pre-request {
+  bru.setVar('nombreTipoNuevo', 'Familiar ' + Date.now());
+}
+
+script:post-response {
+  bru.setVar("tipoNuevoId", res.body.id);
+}

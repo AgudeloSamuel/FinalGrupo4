@@ -1,0 +1,27 @@
+meta {
+  name: Crear tipo con nombre repetido falla
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/tipos-habitacion
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "nombre": "Doble",
+    "capacidad": 2,
+    "precioBase": 200000
+  }
+}
+
+assert {
+  res.status: eq 409
+}

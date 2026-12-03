@@ -1,0 +1,27 @@
+meta {
+  name: Actualizar tipo de habitacion
+  type: http
+  seq: 5
+}
+
+put {
+  url: {{baseUrl}}/api/hotel/tipos-habitacion/{{tipoNuevoId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "nombre": "{{nombreTipoNuevo}}",
+    "capacidad": 6,
+    "precioBase": 560000
+  }
+}
+
+assert {
+  res.status: eq 200
+}

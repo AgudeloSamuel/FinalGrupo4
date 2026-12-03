@@ -1,0 +1,19 @@
+meta {
+  name: Listar habitaciones disponibles de la sede 1
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/hotel/habitaciones?sedeId=1&estado=DISPONIBLE
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenHuesped}}
+}
+
+assert {
+  res.status: eq 200
+}
