@@ -1,0 +1,128 @@
+services:
+  autenticacion-mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${AUTENTICACION_DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: autenticacion_db
+      MYSQL_USER: ${AUTENTICACION_DB_USERNAME}
+      MYSQL_PASSWORD: ${AUTENTICACION_DB_PASSWORD}
+    volumes:
+      - autenticacion_mysql_data:/var/lib/mysql
+      - ./autenticacion/db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  autenticacion:
+    build: ./autenticacion
+    environment:
+      PORT: 3001
+      DB_HOST: autenticacion-mysql
+      DB_PORT: 3306
+      DB_USERNAME: ${AUTENTICACION_DB_USERNAME}
+      DB_PASSWORD: ${AUTENTICACION_DB_PASSWORD}
+      DB_DATABASE: autenticacion_db
+      NODE_ENV: production
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRES_IN: 3600
+    ports:
+      - "3001:3001"
+    depends_on:
+      autenticacion-mysql:
+        condition: service_healthy
+    restart: always
+
+  hotel-mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${HOTEL_DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: hotel_db
+      MYSQL_USER: ${HOTEL_DB_USERNAME}
+      MYSQL_PASSWORD: ${HOTEL_DB_PASSWORD}
+    volumes:
+      - hotel_mysql_data:/var/lib/mysql
+      - ./hotel/db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  hotel:
+    build: ./hotel
+    environment:
+      PORT: 3002
+      DB_HOST: hotel-mysql
+      DB_PORT: 3306
+      DB_USERNAME: ${HOTEL_DB_USERNAME}
+      DB_PASSWORD: ${HOTEL_DB_PASSWORD}
+      DB_DATABASE: hotel_db
+      NODE_ENV: production
+      JWT_SECRET: ${JWT_SECRET}
+      AUDITORIA_URL: http://auditoria:3003
+      AUDITORIA_CLAVE_INTERNA: ${AUDITORIA_CLAVE_INTERNA}
+    ports:
+      - "3002:3002"
+    depends_on:
+      hotel-mysql:
+        condition: service_healthy
+    restart: always
+
+  auditoria-mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: ${AUDITORIA_DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: auditoria_db
+      MYSQL_USER: ${AUDITORIA_DB_USERNAME}
+      MYSQL_PASSWORD: ${AUDITORIA_DB_PASSWORD}
+    volumes:
+      - auditoria_mysql_data:/var/lib/mysql
+      - ./auditoria/db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  auditoria:
+    build: ./auditoria
+    environment:
+      PORT: 3003
+      DB_HOST: auditoria-mysql
+      DB_PORT: 3306
+      DB_USERNAME: ${AUDITORIA_DB_USERNAME}
+      DB_PASSWORD: ${AUDITORIA_DB_PASSWORD}
+      DB_DATABASE: auditoria_db
+      NODE_ENV: production
+      JWT_SECRET: ${JWT_SECRET}
+      AUDITORIA_CLAVE_INTERNA: ${AUDITORIA_CLAVE_INTERNA}
+    ports:
+      - "3003:3003"
+    depends_on:
+      auditoria-mysql:
+        condition: service_healthy
+    restart: always
+
+  gateway:
+    build: ./gateway
+    environment:
+      SERVER_PORT: 9090
+      AUTENTICACION_SERVICE_URL: http://autenticacion:3001
+      HOTEL_SERVICE_URL: http://hotel:3002
+      AUDITORIA_SERVICE_URL: http://auditoria:3003
+      JWT_SECRET: ${JWT_SECRET}
+      AUDITORIA_CLAVE_INTERNA: ${AUDITORIA_CLAVE_INTERNA}
+    ports:
+      - "9090:9090"
+    depends_on:
+      - autenticacion
+      - hotel
+      - auditoria
+    restart: always
+
+volumes:
+  autenticacion_mysql_data:
+  hotel_mysql_data:
+  auditoria_mysql_data:
