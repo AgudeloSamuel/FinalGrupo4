@@ -115,6 +115,22 @@ Requisitos: Node.js 22 o superior, pnpm, JDK 25, MySQL 8 y Bruno.
 
 5. Probar con Bruno usando el entorno `local`.
 
+## Ejecución con Docker Compose
+
+Requisitos: Docker Desktop o Docker Engine con Compose.
+
+1. En la raíz del repositorio copiar `.env_example` como `.env` (contiene las credenciales de cada base de datos, el secreto JWT y la clave interna de Auditoría).
+2. Construir y levantar todo:
+
+   ```bash
+   docker compose up --build -d
+   ```
+
+3. Esperar a que las tres bases de datos estén sanas (`docker compose ps`). Cada MySQL ejecuta su `init.sql` la primera vez.
+4. Probar con Bruno usando el entorno `local` (Gateway en `http://localhost:9090`).
+
+Para borrar todo, incluidos los datos: `docker compose down -v`.
+
 ## Estructura del repositorio
 
 ```
