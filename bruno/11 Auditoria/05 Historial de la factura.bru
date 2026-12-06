@@ -1,0 +1,19 @@
+meta {
+  name: Historial de la factura
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/audit/eventos/historial/Factura/{{facturaHoyId}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+assert {
+  res.status: eq 200
+}

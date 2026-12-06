@@ -1,0 +1,25 @@
+meta {
+  name: Cambiar a rol inexistente falla
+  type: http
+  seq: 8
+}
+
+patch {
+  url: {{baseUrl}}/api/auth/usuarios/{{usuarioNuevoId}}/rol
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "rol": "GERENTE"
+  }
+}
+
+assert {
+  res.status: eq 400
+}

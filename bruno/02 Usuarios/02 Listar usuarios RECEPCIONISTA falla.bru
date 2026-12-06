@@ -1,0 +1,19 @@
+meta {
+  name: Listar usuarios RECEPCIONISTA falla
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/auth/usuarios
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+assert {
+  res.status: eq 403
+}

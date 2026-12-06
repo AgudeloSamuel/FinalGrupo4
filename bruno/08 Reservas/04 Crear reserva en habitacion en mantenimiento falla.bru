@@ -1,0 +1,29 @@
+meta {
+  name: Crear reserva en habitacion en mantenimiento falla
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/reservas
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+body:json {
+  {
+    "huespedId": 1,
+    "habitacionId": 5,
+    "fechaEntrada": "2027-02-01",
+    "fechaSalida": "2027-02-02",
+    "numeroHuespedes": 1
+  }
+}
+
+assert {
+  res.status: eq 409
+}

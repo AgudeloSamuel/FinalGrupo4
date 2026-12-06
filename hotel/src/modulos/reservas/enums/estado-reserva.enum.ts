@@ -1,0 +1,7 @@
+export enum EstadoReserva {
+    PENDIENTE = 'PENDIENTE',
+    CONFIRMADA = 'CONFIRMADA',
+    EN_CURSO = 'EN_CURSO',
+    FINALIZADA = 'FINALIZADA',
+    CANCELADA = 'CANCELADA',
+}

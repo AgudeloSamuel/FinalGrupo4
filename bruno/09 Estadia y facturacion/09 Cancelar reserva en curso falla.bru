@@ -1,0 +1,19 @@
+meta {
+  name: Cancelar reserva en curso falla
+  type: http
+  seq: 9
+}
+
+patch {
+  url: {{baseUrl}}/api/hotel/reservas/{{reservaHoyId}}/cancelar
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+assert {
+  res.status: eq 409
+}

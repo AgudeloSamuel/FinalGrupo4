@@ -1,0 +1,28 @@
+meta {
+  name: Registrar consumo antes del check-in falla
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/reservas/{{reservaHoyId}}/consumos
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+body:json {
+  {
+    "tipo": "MINIBAR",
+    "descripcion": "Agua",
+    "cantidad": 2,
+    "valorUnitario": 5000
+  }
+}
+
+assert {
+  res.status: eq 409
+}

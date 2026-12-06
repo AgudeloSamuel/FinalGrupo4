@@ -1,0 +1,1 @@
+export const ESTADIAS_SERVICE = Symbol('ESTADIAS_SERVICE');

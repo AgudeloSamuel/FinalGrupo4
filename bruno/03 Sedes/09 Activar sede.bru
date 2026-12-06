@@ -1,0 +1,19 @@
+meta {
+  name: Activar sede
+  type: http
+  seq: 9
+}
+
+patch {
+  url: {{baseUrl}}/api/hotel/sedes/{{sedeNuevaId}}/activar
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+assert {
+  res.status: eq 200
+}

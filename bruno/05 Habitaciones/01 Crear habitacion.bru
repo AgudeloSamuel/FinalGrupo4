@@ -1,0 +1,32 @@
+meta {
+  name: Crear habitacion
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/habitaciones
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "sedeId": {{sedeNuevaId}},
+    "tipoHabitacionId": 2,
+    "numero": "301"
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.estado: eq DISPONIBLE
+}
+
+script:post-response {
+  bru.setVar("habitacionNuevaId", res.body.id);
+}

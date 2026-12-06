@@ -1,0 +1,27 @@
+meta {
+  name: Registrar evento sin clave interna falla
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/audit/eventos
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "servicioOrigen": "FALSO",
+    "tipoEvento": "CAMBIO",
+    "accion": "ELIMINAR"
+  }
+}
+
+assert {
+  res.status: eq 401
+}

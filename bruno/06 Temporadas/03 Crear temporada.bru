@@ -1,0 +1,33 @@
+meta {
+  name: Crear temporada
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/temporadas
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "sedeId": {{sedeNuevaId}},
+    "nombre": "Semana santa",
+    "fechaInicio": "2027-03-21",
+    "fechaFin": "2027-03-28",
+    "multiplicador": 1.25
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  bru.setVar("temporadaNuevaId", res.body.id);
+}

@@ -1,0 +1,23 @@
+meta {
+  name: Registrar datos invalidos falla
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/auth/registro
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nombre": "",
+    "correo": "no-es-correo",
+    "contrasena": "123"
+  }
+}
+
+assert {
+  res.status: eq 400
+}

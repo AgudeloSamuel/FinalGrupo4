@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: autenticacion
+  namespace: stayhub
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: autenticacion
+  template:
+    metadata:
+      labels:
+        app: autenticacion
+    spec:
+      containers:
+        - name: autenticacion
+          image: stayhub-autenticacion:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 3001
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          env:
+            - name: PORT
+              value: "3001"
+            - name: DB_HOST
+              value: autenticacion-mysql-svc
+            - name: DB_PORT
+              value: "3306"
+            - name: DB_DATABASE
+              value: autenticacion_db
+            - name: DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: secret-autenticacion
+                  key: mysql-username
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: secret-autenticacion
+                  key: mysql-password
+            - name: NODE_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: stayhub-config
+                  key: node-env
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: secret-autenticacion
+                  key: jwt-secret
+            - name: JWT_EXPIRES_IN
+              valueFrom:
+                secretKeyRef:
+                  name: secret-autenticacion
+                  key: jwt-expires-in

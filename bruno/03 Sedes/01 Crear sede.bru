@@ -1,0 +1,31 @@
+meta {
+  name: Crear sede
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/sedes
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "nombre": "StayHub Montaña",
+    "ciudad": "Medellín",
+    "direccion": "Carrera 43A # 10-20"
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  bru.setVar("sedeNuevaId", res.body.id);
+}

@@ -1,0 +1,20 @@
+meta {
+  name: Desactivar usuario nuevo
+  type: http
+  seq: 9
+}
+
+patch {
+  url: {{baseUrl}}/api/auth/usuarios/{{usuarioNuevoId}}/desactivar
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.activo: eq false
+}

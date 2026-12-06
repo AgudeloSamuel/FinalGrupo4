@@ -1,0 +1,19 @@
+meta {
+  name: Filtrar peticiones de la recepcion de hoy
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/audit/eventos?servicio=GATEWAY&usuario={{correoRecepcion}}&desde={{fechaHoy}}&hasta={{fechaHoy}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+assert {
+  res.status: eq 200
+}

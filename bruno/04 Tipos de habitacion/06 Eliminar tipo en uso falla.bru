@@ -1,0 +1,19 @@
+meta {
+  name: Eliminar tipo en uso falla
+  type: http
+  seq: 6
+}
+
+delete {
+  url: {{baseUrl}}/api/hotel/tipos-habitacion/1
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+assert {
+  res.status: eq 409
+}

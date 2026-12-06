@@ -1,0 +1,27 @@
+meta {
+  name: Crear habitacion en sede inactiva falla
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/habitaciones
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "sedeId": {{sedeNuevaId}},
+    "tipoHabitacionId": 1,
+    "numero": "301"
+  }
+}
+
+assert {
+  res.status: eq 409
+}

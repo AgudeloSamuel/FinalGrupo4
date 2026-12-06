@@ -1,0 +1,33 @@
+meta {
+  name: Crear reserva para manana
+  type: http
+  seq: 12
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/reservas
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+body:json {
+  {
+    "huespedId": {{huespedPropioId}},
+    "habitacionId": 1,
+    "fechaEntrada": "{{fechaManana}}",
+    "fechaSalida": "{{fechaPasadoManana}}",
+    "numeroHuespedes": 1
+  }
+}
+
+assert {
+  res.status: eq 201
+}
+
+script:post-response {
+  bru.setVar("reservaMananaId", res.body.id);
+}

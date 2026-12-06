@@ -1,0 +1,19 @@
+meta {
+  name: Check-in de reserva pendiente falla
+  type: http
+  seq: 1
+}
+
+patch {
+  url: {{baseUrl}}/api/hotel/reservas/{{reservaHoyId}}/check-in
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+assert {
+  res.status: eq 409
+}

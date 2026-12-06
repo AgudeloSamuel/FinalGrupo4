@@ -1,0 +1,19 @@
+meta {
+  name: HUESPED consulta factura ajena falla
+  type: http
+  seq: 12
+}
+
+get {
+  url: {{baseUrl}}/api/hotel/facturas/1
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenHuesped}}
+}
+
+assert {
+  res.status: eq 403
+}

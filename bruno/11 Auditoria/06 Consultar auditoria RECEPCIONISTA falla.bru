@@ -1,0 +1,19 @@
+meta {
+  name: Consultar auditoria RECEPCIONISTA falla
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/api/audit/eventos
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenRecepcion}}
+}
+
+assert {
+  res.status: eq 403
+}

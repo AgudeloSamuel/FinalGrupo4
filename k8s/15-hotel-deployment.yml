@@ -1,0 +1,67 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hotel
+  namespace: stayhub
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hotel
+  template:
+    metadata:
+      labels:
+        app: hotel
+    spec:
+      containers:
+        - name: hotel
+          image: stayhub-hotel:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 3002
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          env:
+            - name: PORT
+              value: "3002"
+            - name: DB_HOST
+              value: hotel-mysql-svc
+            - name: DB_PORT
+              value: "3306"
+            - name: DB_DATABASE
+              value: hotel_db
+            - name: DB_USERNAME
+              valueFrom:
+                secretKeyRef:
+                  name: secret-hotel
+                  key: mysql-username
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: secret-hotel
+                  key: mysql-password
+            - name: NODE_ENV
+              valueFrom:
+                configMapKeyRef:
+                  name: stayhub-config
+                  key: node-env
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: secret-hotel
+                  key: jwt-secret
+            - name: AUDITORIA_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: stayhub-config
+                  key: auditoria-url
+            - name: AUDITORIA_CLAVE_INTERNA
+              valueFrom:
+                secretKeyRef:
+                  name: secret-hotel
+                  key: auditoria-clave-interna

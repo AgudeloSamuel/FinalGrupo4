@@ -1,0 +1,33 @@
+meta {
+  name: Registrar usuario nuevo
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/api/auth/registro
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "nombre": "Cliente de prueba",
+    "correo": "{{correoNuevo}}",
+    "contrasena": "Cliente123*"
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.rol: eq HUESPED
+  res.body.contrasena: isUndefined
+}
+
+script:pre-request {
+  bru.setVar('correoNuevo', 'cliente' + Date.now() + '@correo.com');
+}
+
+script:post-response {
+  bru.setVar("usuarioNuevoId", res.body.id);
+}

@@ -1,0 +1,29 @@
+meta {
+  name: HUESPED reserva para otro huesped falla
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/hotel/reservas
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenHuesped}}
+}
+
+body:json {
+  {
+    "huespedId": 2,
+    "habitacionId": 1,
+    "fechaEntrada": "2027-02-01",
+    "fechaSalida": "2027-02-02",
+    "numeroHuespedes": 1
+  }
+}
+
+assert {
+  res.status: eq 403
+}

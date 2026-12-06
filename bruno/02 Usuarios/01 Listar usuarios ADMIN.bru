@@ -1,0 +1,19 @@
+meta {
+  name: Listar usuarios ADMIN
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/auth/usuarios
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+assert {
+  res.status: eq 200
+}

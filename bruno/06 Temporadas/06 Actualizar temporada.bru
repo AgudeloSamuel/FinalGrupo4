@@ -1,0 +1,28 @@
+meta {
+  name: Actualizar temporada
+  type: http
+  seq: 6
+}
+
+put {
+  url: {{baseUrl}}/api/hotel/temporadas/{{temporadaNuevaId}}
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "nombre": "Semana santa",
+    "fechaInicio": "2027-03-20",
+    "fechaFin": "2027-03-28",
+    "multiplicador": 1.3
+  }
+}
+
+assert {
+  res.status: eq 200
+}

@@ -1,0 +1,25 @@
+meta {
+  name: ADMIN cambia su propio rol falla
+  type: http
+  seq: 7
+}
+
+patch {
+  url: {{baseUrl}}/api/auth/usuarios/1/rol
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+body:json {
+  {
+    "rol": "HUESPED"
+  }
+}
+
+assert {
+  res.status: eq 400
+}

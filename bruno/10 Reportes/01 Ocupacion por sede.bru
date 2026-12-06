@@ -1,0 +1,19 @@
+meta {
+  name: Ocupacion por sede
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/api/hotel/reportes/ocupacion?desde=2026-11-01&hasta={{fechaHoy}}
+  body: none
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{tokenAdmin}}
+}
+
+assert {
+  res.status: eq 200
+}
