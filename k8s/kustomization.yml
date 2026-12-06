@@ -1,0 +1,47 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: stayhub
+
+resources:
+  - 01-namespace.yml
+  - 02-configmap.yml
+  - 03-secret-autenticacion.yml
+  - 04-secret-hotel.yml
+  - 05-secret-auditoria.yml
+  - 06-secret-gateway.yml
+  - 07-autenticacion-mysql-pvc.yml
+  - 08-autenticacion-mysql-deployment.yml
+  - 09-autenticacion-mysql-service.yml
+  - 10-autenticacion-deployment.yml
+  - 11-autenticacion-service.yml
+  - 12-hotel-mysql-pvc.yml
+  - 13-hotel-mysql-deployment.yml
+  - 14-hotel-mysql-service.yml
+  - 15-hotel-deployment.yml
+  - 16-hotel-service.yml
+  - 17-auditoria-mysql-pvc.yml
+  - 18-auditoria-mysql-deployment.yml
+  - 19-auditoria-mysql-service.yml
+  - 20-auditoria-deployment.yml
+  - 21-auditoria-service.yml
+  - 22-gateway-deployment.yml
+  - 23-gateway-service.yml
+  - 24-ingress.yml
+
+configMapGenerator:
+  - name: autenticacion-init-sql
+    files:
+      - autenticacion_db.sql
+    options:
+      disableNameSuffixHash: true
+  - name: hotel-init-sql
+    files:
+      - hotel_db.sql
+    options:
+      disableNameSuffixHash: true
+  - name: auditoria-init-sql
+    files:
+      - auditoria_db.sql
+    options:
+      disableNameSuffixHash: true
