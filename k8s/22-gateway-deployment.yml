@@ -1,0 +1,56 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  namespace: stayhub
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: gateway
+  template:
+    metadata:
+      labels:
+        app: gateway
+    spec:
+      containers:
+        - name: gateway
+          image: stayhub-gateway:1.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 9090
+          resources:
+            requests:
+              cpu: 100m
+              memory: 384Mi
+            limits:
+              cpu: 500m
+              memory: 768Mi
+          env:
+            - name: SERVER_PORT
+              value: "9090"
+            - name: AUTENTICACION_SERVICE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: stayhub-config
+                  key: autenticacion-url
+            - name: HOTEL_SERVICE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: stayhub-config
+                  key: hotel-url
+            - name: AUDITORIA_SERVICE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: stayhub-config
+                  key: auditoria-url
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: secret-gateway
+                  key: jwt-secret
+            - name: AUDITORIA_CLAVE_INTERNA
+              valueFrom:
+                secretKeyRef:
+                  name: secret-gateway
+                  key: auditoria-clave-interna
