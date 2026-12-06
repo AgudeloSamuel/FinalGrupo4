@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: stayhub-config
+  namespace: stayhub
+data:
+  node-env: production
+  autenticacion-url: http://autenticacion-svc:3001
+  hotel-url: http://hotel-svc:3002
+  auditoria-url: http://auditoria-svc:3003
