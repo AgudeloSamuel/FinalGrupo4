@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auditoria-mysql
+  namespace: stayhub
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: auditoria-mysql
+  template:
+    metadata:
+      labels:
+        app: auditoria-mysql
+    spec:
+      containers:
+        - name: mysql
+          image: mysql:8.4
+          ports:
+            - containerPort: 3306
+          env:
+            - name: MYSQL_ROOT_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: secret-auditoria
+                  key: mysql-root-password
+            - name: MYSQL_DATABASE
+              value: auditoria_db
+            - name: MYSQL_USER
+              valueFrom:
+                secretKeyRef:
+                  name: secret-auditoria
+                  key: mysql-username
+            - name: MYSQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: secret-auditoria
+                  key: mysql-password
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/mysql
+            - name: init-sql
+              mountPath: /docker-entrypoint-initdb.d
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: auditoria-mysql-pvc
+        - name: init-sql
+          configMap:
+            name: auditoria-init-sql
