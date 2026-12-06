@@ -20,6 +20,10 @@ flowchart LR
     Audit --> DBU[(MySQL<br/>auditoria_db)]
 ```
 
+El diagrama de despliegue también está como imagen en [`docs/arquitectura.png`](docs/arquitectura.png) y en PDF en [`docs/arquitectura.pdf`](docs/arquitectura.pdf).
+
+![Arquitectura de StayHub en Kubernetes](docs/arquitectura.png)
+
 | Componente | Tecnología | Carpeta | Puerto | Responsabilidad |
 |---|---|---|---|---|
 | API Gateway | Spring Boot 4 + Spring Cloud Gateway | `gateway/` | 9090 | Valida el JWT, enruta a los microservicios y reporta cada petición a Auditoría |
@@ -41,11 +45,23 @@ Decisiones principales:
 
 | Integrante | Usuario de GitHub | Funcionalidades |
 |---|---|---|
-| Tomás (coordinador) | Tomy008 | Microservicio de Autenticación, base del microservicio Hotel, README |
-| Samuel | AgudeloSamuel | API Gateway, sedes y temporadas |
-| Isaac | isaac-garcia-a | Microservicio de Auditoría, tipos de habitación y habitaciones |
+| Tomás Martínez (coordinador) | Tomy008 | Microservicio de Autenticación, base del microservicio Hotel, README |
+| Samuel Agudelo | AgudeloSamuel | API Gateway, sedes y temporadas |
+| Isaac García | isaac-garcia-a | Microservicio de Auditoría, tipos de habitación y habitaciones |
 | Juan David Patiño Gómez | juandapago | Huéspedes, reservas y matriz de permisos |
-| Juan Esteban | juanesgiraldob | Estadías, consumos, facturación y reportes |
+| Juan Esteban Giraldo | juanesgiraldob | Estadías, consumos, facturación y reportes |
+
+## Aportes por integrante y rama
+
+Cada rama salió de `develop`, se integró con un pull request revisado por el coordinador y se conserva en el repositorio como evidencia.
+
+| Integrante | Fase 1 — local | Fase 2 — Docker Compose | Fase 3 — Kubernetes |
+|---|---|---|---|
+| Tomás Martínez | `feature/autenticacion` (microservicio de Autenticación), `feature/hotel-base` (configuración, guards, filtro de errores y cliente de Auditoría del Hotel), `feature/readme-fase-1` | `feature/docker-autenticacion`, `bugfix/conexion-mysql-docker` (autenticación de MySQL 8.4), `feature/readme-fase-2` | `feature/k8s-autenticacion`, `feature/readme-fase-3` (README y diagrama de arquitectura) |
+| Samuel Agudelo | `feature/gateway` (API Gateway, validación del JWT y envío de eventos a Auditoría), `feature/hotel-sedes-temporadas` | `feature/docker-gateway` | `feature/k8s-base-y-gateway` (namespace, ConfigMap, Secret, Gateway e Ingress) |
+| Isaac García | `feature/auditoria` (microservicio de Auditoría con triggers de inmutabilidad), `feature/hotel-habitaciones` (tipos de habitación y habitaciones) | `feature/docker-auditoria` | `feature/k8s-auditoria` |
+| Juan David Patiño Gómez | `feature/hotel-huespedes-reservas` (huéspedes, reservas y matriz de permisos) | `feature/docker-hotel` | `feature/k8s-hotel` |
+| Juan Esteban Giraldo | `feature/hotel-estadias-facturacion-reportes` (estadías, consumos, facturas con IVA y reportes) | `feature/docker-compose` | `feature/k8s-kustomization` |
 
 ## Usuarios de prueba
 
@@ -131,6 +147,64 @@ Requisitos: Docker Desktop o Docker Engine con Compose.
 
 Para borrar todo, incluidos los datos: `docker compose down -v`.
 
+## Despliegue en Kubernetes (minikube) desde cero
+
+Requisitos: minikube, kubectl y Docker.
+
+1. Iniciar minikube y activar el Ingress:
+
+   ```bash
+   minikube start --memory=6144 --cpus=4
+   minikube addons enable ingress
+   ```
+
+2. Construir las imágenes dentro de minikube (los Deployments usan `imagePullPolicy: Never`):
+
+   ```bash
+   minikube image build -t stayhub-autenticacion:1.0 ./autenticacion
+   minikube image build -t stayhub-hotel:1.0 ./hotel
+   minikube image build -t stayhub-auditoria:1.0 ./auditoria
+   minikube image build -t stayhub-gateway:1.0 ./gateway
+   ```
+
+3. Aplicar todos los manifiestos con kustomize (crea el namespace `stayhub`, el ConfigMap, los Secrets, los volúmenes persistentes, las bases de datos, los microservicios, el Gateway y el Ingress, y carga los `init.sql` como ConfigMaps):
+
+   ```bash
+   kubectl apply -k k8s/
+   ```
+
+4. Esperar a que todos los pods estén en `Running`:
+
+   ```bash
+   kubectl get pods -n stayhub -w
+   ```
+
+5. Abrir el túnel hacia el Ingress (dejar esta terminal abierta):
+
+   ```bash
+   minikube tunnel
+   ```
+
+6. Probar con Bruno usando el entorno `minikube` (`http://127.0.0.1`). Todo el tráfico entra por el Ingress al Gateway; los microservicios y las bases de datos solo tienen Services `ClusterIP`.
+
+Organización de los manifiestos en `k8s/`:
+
+| Archivos | Contenido |
+|---|---|
+| `01-namespace.yml`, `02-configmap.yml` | Namespace `stayhub` y variables no sensibles (URLs internas, entorno) |
+| `03` a `06` | Secrets con las credenciales de cada base de datos, el secreto JWT y la clave interna |
+| `07` a `11` | Autenticación: PVC, MySQL, Service de MySQL, Deployment y Service |
+| `12` a `16` | Hotel: PVC, MySQL, Service de MySQL, Deployment y Service |
+| `17` a `21` | Auditoría: PVC, MySQL, Service de MySQL, Deployment y Service |
+| `22` a `24` | Gateway: Deployment, Service e Ingress (única entrada externa) |
+| `kustomization.yml` | Orden de aplicación y ConfigMaps generados desde los `*_db.sql` |
+
+Para ver el Swagger de un servicio dentro del clúster: `kubectl port-forward -n stayhub svc/hotel-svc 3002:3002` y abrir http://localhost:3002/documentacion (igual con `autenticacion-svc` 3001 y `auditoria-svc` 3003).
+
+Cada componente se escala de forma independiente, por ejemplo: `kubectl scale deployment hotel -n stayhub --replicas=2`.
+
+Para borrar todo: `kubectl delete -k k8s/` (los PVC se borran con `kubectl delete pvc --all -n stayhub`).
+
 ## Estructura del repositorio
 
 ```
@@ -139,9 +213,13 @@ hotel/           microservicio de negocio (NestJS)
 auditoria/       microservicio de auditoría (NestJS)
 gateway/         API Gateway (Spring Boot)
 bruno/           colección de Bruno
-docs/            matriz de permisos
+k8s/             manifiestos de Kubernetes y kustomization.yml
+docs/            matriz de permisos y diagrama de arquitectura (PNG y PDF)
+docker-compose.yml  despliegue de la fase 2
 ```
 
 ## Control de versiones
 
 El repositorio sigue Git Flow: `main` y `develop`, una rama `feature/...` por cada funcionalidad o componente integrada a `develop` mediante pull request, y la entrega final integrada en `main`.
+
+Al cerrar cada fase se creó una rama de respaldo desde `develop`: `respaldo/fase-1-local`, `respaldo/fase-2-docker-compose` y `respaldo/fase-3-kubernetes`. La entrega final pasa por `release/1.0.0` hacia `main` y queda marcada con la etiqueta `v1.0.0`.
